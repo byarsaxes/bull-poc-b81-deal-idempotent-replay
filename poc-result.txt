@@ -1,0 +1,16 @@
+sdk.mjs sha: bb0d7ae5db20666f0765239933a3f6231f7ab0491d56a62c3f78aaec037bdd3b
+sdk-sol.mjs sha: 18b6c125ac0cf0504589556c8fefba6025392e9e3f0e2db8e369ed1b69d28390
+PASS sha sdk.mjs is bb0d7ae5
+PASS sha sdk-sol.mjs is 18b6c125
+PASS H1 EVM agree() refuses replayed quote
+PASS H1b agree() sent no transaction (1 fetch only)
+PASS H2 EVM deal() throws (not a silent pass)
+PASS H2b deal() error is NOT a replay refusal (it advanced past the quote)
+PASS H3 Solana agree() refuses replayed quote (code replayed_quote)
+PASS H4 Solana deal() throws (not a silent pass)
+PASS H4b deal() error is NOT a replay refusal (it advanced past the quote)
+PASS H5 EVM deal() forwards idempotencyKey to /api/v1/templates
+PASS H5b Solana deal() forwards idempotencyKey to /api/v1/templates
+PASS H6 deal() with acceptReplay:true still has no replay check (same downstream error, no refusal)
+
+12 passed, 0 failed
